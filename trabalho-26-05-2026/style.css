@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS / RESET
+   ========================================== */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 80px;
+    background-color: #f0f4f8; /* Tom cinza azulado mais leve e limpo */
+    color: #2d3748;
+    overflow-x: hidden;
+    padding: 40px 0;
+}
+
+/* ==========================================
+   ESTRUTURA REUTILIZÁVEL E GRID
+   ========================================== */
+section {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 85vh; /* Altura inteligente para não cortar conteúdo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 40px;
+    border-radius: 32px;
+    background-color: #ffffff;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    
+    /* ANIMAÇÃO DE ENTRADA SUAVE */
+    animation: smoothFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.content-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Grid mágico: Coloca texto e mídia lado a lado */
+.grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Inverte a ordem do grid (mídia na esquerda, texto na direita) para quebrar a monotonia */
+.invert-order {
+    direction: rtl;
+}
+.invert-order .text-block, .invert-order .custom-list {
+    direction: ltr; /* Mantém a leitura do texto da esquerda para a direita */
+}
+
+/* ==========================================
+   ESTILIZAÇÃO DE TEXTOS E LISTAS
+   ========================================== */
+h1, h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: inherit;
+    opacity: 0.9;
+}
+
+.lead {
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* Listas customizadas e limpas */
+.custom-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.custom-list li {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 25px;
+}
+
+/* Marcador personalizado antes de cada item da lista */
+.custom-list li::before {
+    content: "➜";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: inherit;
+    font-weight: bold;
+}
+
+/* ==========================================
+   CUSTOMIZAÇÃO DE CORES (CONTRASTE ELEVADO)
+   ========================================== */
+#ods h1 {
+    color: #e5243b; /* Vermelho oficial da ODS 1 / Tema Geral */
+}
+
+#agricultura {
+    background-color: #e8f5e9; /* Verde pastel muito suave */
+    color: #1b5e20; /* Texto verde escuro legível */
+}
+
+#gravida {
+    background-color: #fae1f7; /* Rosa bebê suave */
+    color: #6a1b9a; /* Texto roxo escuro legível */
+}
+
+#importacao {
+    background-color: #e8eaf6; /* Azul/Roxo pastel suave */
+    color: #1a237e; /* Texto azul escuro legível */
+}
+
+/* ==========================================
+   MÍDIAS (IMAGENS E ELEMENTOS DO YOUTUBE)
+   ========================================== */
+.media-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+section img {
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 24px;
+    transition: transform 0.4s ease;
+}
+
+iframe {
+    width: 100%;
+    max-width: 480px;
+    height: 270px;
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+/* ==========================================
+   KEYFRAMES DA ANIMAÇÃO DO SITE
+   ========================================== */
+@keyframes smoothFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE COMPLETA (MOBILE-FIRST ADAPTATIVO)
+   ========================================== */
+@media (max-width: 900px) {
+    body {
+        gap: 40px;
+    }
+
+    section {
+        width: 94%;
+        padding: 35px 20px;
+    }
+
+    .grid-2-col, .grid-2-col.invert-order {
+        grid-template-columns: 1fr; /* Vira 1 coluna em telas menores */
+        gap: 30px;
+        direction: ltr;
+    }
+
+    h1, h2 {
+        font-size: 1.9rem;
+    }
+
+    iframe {
+        height: 240px;
+    }
+    
+    section img {
+        height: 240px;
+    }
+}
+/* ==========================================
+   ELEMENTOS DE CONEXÃO E TRANSIÇÃO
+   ========================================== */
+   .conectar-proximo {
+    margin-top: 20px;
+    padding: 12px 15px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-left: 4px solid cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 4px 12px 12px 4px;
+    font-size: 0.95rem;
+    color: inherit;
+    font-style: italic;
+    text-align: left;
+}
+
+/* Garante leitura sutil nas seções escuras */
+#gravida .conectar-proximo,
+#importacao .conectar-proximo {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.conectar-final {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: rgba(26, 35, 126, 0.1);
+    border: 1px dashed #1a237e;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    text-align: left;
+}
